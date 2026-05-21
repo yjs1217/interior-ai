@@ -1,5 +1,6 @@
-import { ClerkProvider } from "@clerk/nextjs"; // <--- 13페이지에서 말하는 '가져오기'
+import { ClerkProvider } from '@clerk/nextjs'
 import "./globals.css";
+import Provider from "./provider"; // 1. 방금 만든 Provider 불러오기
 
 export const metadata = {
   title: "Create Next App",
@@ -8,10 +9,13 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <ClerkProvider> {/* <--- 14페이지에서 할 '감싸기' */}
+    <ClerkProvider>
       <html lang="en">
         <body>
-          {children}
+          {/* 2. Provider로 children을 감싸서 전 범위에서 기능 공유 */}
+          <Provider>
+            {children}
+          </Provider>
         </body>
       </html>
     </ClerkProvider>
